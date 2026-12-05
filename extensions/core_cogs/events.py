@@ -238,7 +238,9 @@ class CoreEvents(commands.Cog):
 							is_inactive = True
 
 					if is_inactive:
-						log.info(f"Removing inactive or deleted user profile data: {user_id}")
+						log.info(
+							f"Removing inactive or deleted user profile data: {user_id}"
+						)
 						try:
 							if hasattr(user, "data") and hasattr(user.data, "delete"):
 								await user.data.delete(user_id)
